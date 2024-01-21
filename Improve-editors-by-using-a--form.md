@@ -46,3 +46,23 @@ Results:
 2. We can pick stuff from schema without a trouble, validation works.
 3. Use form exports `formState.isValid` and `getValues` which forward exactly what we need.
 4. The `register` function unfortunately does not guess anything from `zod` we still have to forward the props through `register` or the input element itself which could theoretically lead inconsistencies. Regardless, we could still build a utility that extrapolate the props.
+
+### react-zorm
+
+Library tested inside Pokédex Editor.
+Added lines:
+```ts
+  const zo = useZorm("signup", CREATURE_FORM_VALIDATOR.pick({ height: true, weight: true }).extend({ species: z.string().min(1) }), {
+    onValidSubmit(e) {
+        e.preventDefault();
+        alert("Form ok!\n" + JSON.stringify(e.data, null, 2));
+    },
+});
+console.log(zo);
+```
+
+Results:
+1. Did not re-render at all (it's not validating in real time)
+2. We can use the entity schema
+3. We can use `zo.validate()` and `zo.fields`, regardless it's not supporting number input properly so it never validates. (We shouldn't allow JSON files to put any kind of value and chain transformations in zod, that would be a huge mess).
+4. It's not even giving input props so we have to do it ourselves, regardless that could be cleaner in some ways.
