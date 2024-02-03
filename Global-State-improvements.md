@@ -37,3 +37,12 @@ In no case the tiledMetadata field should be edited by the front-end so the "Map
 The change stack about maps should only be about other fields than tiledmetadata. The front-end should perform a kind of save action when the tiledFilename is changed otherwise the back-end cannot do the right action. This needs to be defined UX wise/technically.
 
 When the app is in RMXP mode, it should always ask the back-end about the map-info!
+
+### MapTree refresh
+
+The MapTree is updated with a useEffect when an external modification is made (the MapTree has a clone of the mapinfo). 
+So when we delete, for the space of an instant, the elements of the MapTree are rendered because their data depends on the global state. 
+However, the map tree still has a copy of the mapinfo even though the maps no longer exist, hence the "deleted map". 
+As soon as the useEffect is triggered, the structure is updated, so everything disappears and we return to a consistent state.
+
+An approach using a useMemo instead of a useState has been tried but although it fixes this bug, the MapTree becomes unstable and adding maps does not cause a refresh.
