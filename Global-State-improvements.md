@@ -41,7 +41,7 @@ When the app is in RMXP mode, it should always ask the back-end about the map-in
 ### MapTree refresh
 
 The MapTree is updated with a useEffect when an external modification is made (the MapTree has a clone of the mapinfo). 
-So when we delete, for the space of an instant, the elements of the MapTree are rendered because their data depends on the global state. 
+So when we delete a map or a folder, for the space of an instant, the elements of the MapTree are rendered because their data depends on the global state. 
 However, the map tree still has a copy of the mapinfo even though the maps no longer exist, hence the "deleted map". 
 As soon as the useEffect is triggered, the structure is updated, so everything disappears and we return to a consistent state.
 
