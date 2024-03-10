@@ -18,7 +18,7 @@ In order to make things easier for people, we do make a portable version of Ruby
 
 Fortunately, ruby is portable in some sense. As long as you are able to pull the right binaries for the target system, you can just share them and explain the OS where to find the dependencies.
 
-In MacOS we do provide a `ruby-dist` folder that contains the following:
+In MacOS we do provide a `ruby-dist` directory that contains the following:
 
 - Ruby's lib directory
 - Ruby's bin directory
@@ -28,7 +28,7 @@ The `setup.sh` must be executable and will be used as source to specify which Ru
 
 The `lib` directory will contain all the extra binaries in itself (those will be listed later).
 
-The `ruby-dist` folder is supposed to be located in `psdk-binaries`
+The `ruby-dist` directory is supposed to be located in `psdk-binaries`
 
 ## Steps to make `ruby-dist`
 
@@ -36,7 +36,7 @@ The `ruby-dist` folder is supposed to be located in `psdk-binaries`
 2. Install SFML 2.6: `brew install sfml`
 3. Make sure your computer is using Ruby 3.3 from Homebrew (and not Ruby 2.6).
 4. Install `rake-compiler`: `gem install rake-compiler`
-5. Steal Ruby's bin & lib folder. (Use cp, it's supposed to be located in `/opt/homebrew/Cellar/ruby/3.2.2_1`)
+5. Steal Ruby's bin & lib directory. (Use cp, it's supposed to be located in `/opt/homebrew/Cellar/ruby/3.2.2_1`)
 6. [Build LiteRGSS2](https://gitlab.com/pokemonsdk/litergss2) (It should be as simple as `git clone`, `git submodule update --init --recursive` and `rake compile`)
 7. Copy `lib/LiteRGSS.bundle` into `ruby-dist/lib`
 8. Install FMOD (copy the includes into `/opt/homebrew/include` and appropriate libs into `/opt/homebrew/lib`)
@@ -58,18 +58,21 @@ export RUBYLIB="$HERE/lib/ruby/site_ruby/3.2.0:$HERE/lib/ruby/site_ruby/3.2.0/ar
 export RUBYOPT="--encoding utf-8:utf-8 -rclean_load_path"
 ```
 
+> [!IMPORTANT]
+> You have to replace `arm64-darwin23` with the appropriate architecture (you'll figure it out inside the `lib/ruby/3.2.0` directory).
+
 > [!NOTE]  
 > You might have to replace `3.2.0` with something else if you did not install Ruby 3.2.
 
 **clean_load_path.rb**
 
 ```ruby
-# This file assumes the user is ABSOLUTELY not using Ruby in a rbenv folder!
+# This file assumes the user is ABSOLUTELY not using Ruby in a rbenv directory!
 $LOAD_PATH.delete_if { |path| path.start_with?('/opt/homebrew') }
 ```
 
 > [!CAUTION]
-> If you did choose to follow the `rbenv` way or even worse `rvm` way, you'll have to exclude other things from `$LOAD_PATH`, probably your own home folder.
+> If you did choose to follow the `rbenv` way or even worse `rvm` way, you'll have to exclude other things from `$LOAD_PATH`, probably your own home directory.
 
 ### Files expected in `ruby-dist/lib`
 
@@ -121,4 +124,4 @@ you@Your-Mac lib % ls -la *.bundle
 
 ## Final note
 
-If you successfully built everything. Studio should be able to start the game. If so, you can 7z the `ruby-dist` folder and share it (`ruby-dist` should be visible as a folder inside the 7z file!)
+If you successfully built everything. Studio should be able to start the game. If so, you can 7z the `ruby-dist` directory and share it (`ruby-dist` should be visible as a directory inside the 7z file!)
