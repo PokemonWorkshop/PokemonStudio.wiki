@@ -8,6 +8,9 @@ There's 3 kind of tooltips:
 
 Tooltip will show when mouse enter the component requiring tooltip and hide when leaving or clicking. If for any reason you need to disable tooltip on a component, set `data-tooltip-hidden` on this component.
 
+> [!Note]
+> Sometimes components are designed to not listen to pointer events (disabled buttons / data blocks). You can use the `<TooltipWrapper>` component to solve this issue. This component will host the data-tooltip things.
+
 ## Example from the code
 
 ```ts
