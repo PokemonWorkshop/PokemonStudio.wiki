@@ -9,6 +9,8 @@ There's 4 kind of tooltips:
 
 Tooltip will show when mouse enter the component requiring tooltip and hide when leaving or clicking. If for any reason you need to disable tooltip on a component, set `data-tooltip-hidden` on this component.
 
+If you need to change the text of a currently shown tooltip (eg. clicking on a copy button), set the `data-tooltip-remain-on-click` attribute on the button and send the custom event `tooltip:ChangeText` with new text as details to the window!
+
 > [!Note]
 > Sometimes components are designed to not listen to pointer events (disabled buttons / data blocks). You can use the `<TooltipWrapper>` component to solve this issue. This component will host the data-tooltip things.
 
