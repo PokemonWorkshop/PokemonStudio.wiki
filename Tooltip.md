@@ -1,10 +1,11 @@
 In Pokémon Studio, Tooltip shows thanks to the [Popover API](https://developer.mozilla.org/en-US/docs/Web/API/Popover_API).
 
-There's 3 kind of tooltips:
+There's 4 kind of tooltips:
 
 1. Automatic tooltip (when `text-overflow` is set to ellipsis and text overflows)
 2. Fixed tooltip (when `data-tooltip` field contains the text to show)
 3. Fancy tooltip (when `data-tooltip-id` field points to an element ID that exists in the DOM).
+4. Responsive tooltip (when `data-tooltip-responsive` is set to expected innerText of the element, shows when innerText no longer match)
 
 Tooltip will show when mouse enter the component requiring tooltip and hide when leaving or clicking. If for any reason you need to disable tooltip on a component, set `data-tooltip-hidden` on this component.
 
