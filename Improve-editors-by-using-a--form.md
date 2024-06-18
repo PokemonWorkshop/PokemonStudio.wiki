@@ -150,6 +150,7 @@ const fixturesBeforeValidation = (input: Record<string, unknown>) => {
 - `<Input name, schemaKey, label, labelLeft, ...props />`: Regular input with label (props specify the `HTMLInputElement` props)
 - `<EmbeddedUnitInput name, schemaKey, label, labelLeft, ...props />`: EmbeddedUnitInput with label (props specify the `EmbeddedUnitInput` props).
 - `<Select name, schemaKey, label, labelLeft, ...props />`: `@ds/Select` element with label (props specify the `<Select />` props).
+- `<Toggle name, schemaKey, label, ...props />`: Toggle with label (props specify the `HTMLInputElement` props)
 
 > [!NOTE]  
 > Most of the time `schemaKey` is undefined as it's used to overwrite `name` in case you have a different name for special logic (then the constraints will be guessed from `schemaKey` instead of `name`, defaults remains guessed from `name`).
