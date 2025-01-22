@@ -17,6 +17,7 @@ Cette page liste les cas de tests à réaliser pour valider la non régression d
 - [ ] Éditer une récompense
 - [ ] Supprimer une récompense
 - [ ] Supprimer toutes les récompenses
+- [ ] Ajout d'une quête
 - [ ] Supprimer une quête
 ## Rechercher une quête
 * ETANT DONNE QUE je souhaite rechercher une quête dans la liste déroulante principale
@@ -111,6 +112,14 @@ Cette page liste les cas de tests à réaliser pour valider la non régression d
 * QUAND je clique sur le bouton "Tout supprimer" dans le bloc "Récompenses" de la page
 * ET que je valide en cliquant sur le bouton rouge "Supprimer"
 * ALORS les récompenses sont bien supprimées
+### Ajout d'une quête
+* ETANT DONNE QUE je souhaite créer une nouvelle quête
+* QUAND je clique sur le bouton bleu "Nouvelle quête" en haut de la page
+* ET que je donne un nom à la quête
+* ET que je choisi la catégorie de la quête (facultatif)
+* ET que je donne une description à la quête (facultatif)
+* ET que je valide le formulaire en cliquant sur "Ajouter la quête"
+* ALORS la quête est créée avec les informations que j'ai donné
 ### Suppression d'une quête
 * ETANT DONNE QUE je souhaite supprimer une quête
 * QUAND je clique sur le bouton rouge "Supprimer cette quête" dans le bloc "Suppression" de la page
