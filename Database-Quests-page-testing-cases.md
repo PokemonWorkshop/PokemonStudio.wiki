@@ -7,15 +7,15 @@ Cette page liste les cas de tests à réaliser pour valider la non régression d
 - [ ] Gérer la catégorie de la quête
 - [ ] Gérer la description de la quête
 - [ ] Ajouter un objectif
+- [ ] Importer des objectifs
 - [ ] Éditer un objectif
 - [ ] Supprimer un objectif
-- [ ] Importer des objectifs
 - [ ] Supprimer tous les objectifs
 - [ ] Ordonner la liste des objectifs
 - [ ] Ajouter une récompense
+- [ ] Importer des récompenses
 - [ ] Éditer une récompense
 - [ ] Supprimer une récompense
-- [ ] Importer des récompenses
 - [ ] Supprimer toutes les récompenses
 - [ ] Supprimer une quête
 ## Rechercher une quête
@@ -51,6 +51,13 @@ Cette page liste les cas de tests à réaliser pour valider la non régression d
 * ET que je renseigne les champs du formulaire
 * ET que je valide le formulaire en cliquant sur "Ajouter un objectif"
 * ALORS l'objectif est bien ajouté à la quête
+### Éditer un objectif
+* ÉTANT DONNÉ QUE je souhaite modifier un objectif d'une quête
+* QUAND je clique sur le bouton bleu avec l'icône de crayon
+* ET que je modifie le type de l'objectif
+* ET que je rempli les nouvelles informations nécessaires
+- ET que je clique en dehors de la modale d'édition pour valider la modification
+* ALORS l'objectif a bien été modifié
 ### Importer des objectifs
 * ÉTANT DONNÉ QUE je souhaite importer les objectifs d'une autre quête
 * QUAND je clique sur le bouton "Importer des objectifs" dans le bloc "Objectifs" de la page
@@ -58,12 +65,16 @@ Cette page liste les cas de tests à réaliser pour valider la non régression d
 * ET que j'active le toggle "Remplacer les objectifs" (facultatif)
 * ET que je valide le formulaire en cliquant sur "Importer"
 * ALORS les objectifs sont bien importés comme attendu
+### Supprimer un objectif
+* ÉTANT DONNÉ QUE je souhaite supprimer un objectif d'une quête
+* QUAND je clique sur le bouton rouge avec l'icône de poubelle dans le bloc "Objectifs" de la page
+* ALORS l'objectif est bien supprimé
 ### Supprimer tous les objectifs
 * ÉTANT DONNÉ QUE je souhaite supprimer tous les objectifs d'une quête
 * QUAND je clique sur le bouton "Tout supprimer" dans le bloc "Objectifs" de la page
 * ET que je valide en cliquant sur le bouton rouge "Supprimer"
 * ALORS les objectifs sont bien supprimés
-### Ordonner la liste
+### Ordonner la liste des objectifs
 * ÉTANT DONNÉ QUE je souhaite réordonner la liste des objectifs d'une quête
 * QUAND je sélectionne un objectif avec un clique gauche sur l'icône de déplacement "="
 * ET que je déplace un objectif pour le replacer dans la liste en maintenant le clique gauche enfoncé
@@ -77,6 +88,13 @@ Cette page liste les cas de tests à réaliser pour valider la non régression d
 * ET que je renseigne les champs du formulaire
 * ET que je valide le formulaire en cliquant sur "Ajouter une récompense"
 * ALORS la récompense est bien ajoutée à la quête
+### Éditer une récompense
+* ÉTANT DONNÉ QUE je souhaite modifier une récompense d'une quête
+* QUAND je clique sur le bouton bleu avec l'icône de crayon
+* ET que je modifie le type de la récompense
+* ET que je rempli les nouvelles informations nécessaires
+- ET que je clique en dehors de la modale d'édition pour valider la modification
+* ALORS la récompense a bien été modifiée
 ### Importer des récompenses
 * ÉTANT DONNÉ QUE je souhaite importer les récompenses d'une autre quête
 * QUAND je clique sur le bouton "Importer des récompenses" dans le bloc "Récompenses" de la page
@@ -84,6 +102,10 @@ Cette page liste les cas de tests à réaliser pour valider la non régression d
 * ET que j'active le toggle "Remplacer les récompenses" (facultatif)
 * ET que je valide le formulaire en cliquant sur "Importer"
 * ALORS les récompenses sont bien importées comme attendu
+### Supprimer une récompense
+* ÉTANT DONNÉ QUE je souhaite une récompense d'une quête
+* QUAND je clique sur le bouton rouge avec l'icône de poubelle dans le bloc "Récompenses" de la page
+* ALORS la récompense est bien supprimée
 ### Supprimer toutes les récompenses
 * ÉTANT DONNÉ QUE je souhaite supprimer tous les récompenses d'une quête
 * QUAND je clique sur le bouton "Tout supprimer" dans le bloc "Récompenses" de la page
