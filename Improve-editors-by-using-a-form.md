@@ -1,3 +1,5 @@
+# Improve editors by using a Form
+
 Currently editors are still really complicated, they require refs/state which is not really the best thing to do.
 
 ## Demo
@@ -5,12 +7,14 @@ Currently editors are still really complicated, they require refs/state which is
 One known fact is that `<form>` provide: access to all field data & validation functions. When the validation function of a `<form>` is called, it may focus the invalid form and provide the reason (in user's language).
 
 To achieve that goal we built two hooks:
+
 - `useZodForm` give all the necessary handle function + validation function to turn a Editor into a validated form
 - `useInputAttrsWithLabel` give shortcut to simpler Input/Select element that guess all validation/defaults with name and let you give a label so the editor code is easier.
 
 In order to make the `<Editor />` work with a `<form>` you should swap `<InputContainer>`  with `<InputFormContainer ref={formRef}>`.
 
 Combining the hooks with the new component can turn the `<BreedingEditor />` from:
+
 ```typescript
   return (
     <Editor type="edit" title={t('breeding')}>
@@ -51,7 +55,9 @@ Combining the hooks with the new component can turn the `<BreedingEditor />` fro
     </Editor>
   );
 ```
+
 To:
+
 ```ts
   return (
     <Editor type="edit" title={t('breeding')}>
@@ -75,6 +81,7 @@ To:
 As you can see the jsx is much simpler this way, only 1 ref and all the inputs are simplified to reflect what they are expected to edit in the jsx.
 
 The `onClose` event from the editor also becomes easier, from:
+
 ```ts
 const onClose = () => {
     if (!hatchStepsRef.current || !canClose()) return;
@@ -84,7 +91,9 @@ const onClose = () => {
     updateForm({ breedGroups: [breedGroup1, breedGroup2], babyDbSymbol: baby, babyForm, hatchSteps });
   };
 ```
+
 To:
+
 ```ts
   const onClose = () => {
     const result = canClose() && getFormData();
@@ -99,14 +108,16 @@ To:
 
 ### `useZodForm`
 
-**Inputs**:
+#### Inputs
+
 - `schema`: `z.ZodObject` object describing exactly which part of the entity schema you're editing in the current form.
 - `defaults`: all the default values for this specific editor (as an record)
 - `fixturesBeforeValidation(input)`: an optional function allowing you to rework the object generated in `getRawFormData` before it's being returned by `getRawFormData` (and passed to `getFormData` for validation).
 
 Detail about `fixturesBeforeValidation`: If you have special input names that do not match the schema but are kind of required for special logic (example, select+custom input for custom battle method) you can use this method to rework the output. The input is all the objects got from the form as if this function is not there, the output is your reworked output so it's complying with the schema.
 
-**Example**:
+#### Example
+
 ```ts
 const fixturesBeforeValidation = (input: Record<string, unknown>) => {
   const { battleMethod, battleMethodCustom, ...rest } = input;
@@ -116,7 +127,8 @@ const fixturesBeforeValidation = (input: Record<string, unknown>) => {
 }
 ```
 
-**Outputs**:
+#### Outputs
+
 - `isValid`: Boolean describing if the form is valid judging all the touched inputs (ignoring selects most of the time)
 - `onTouched(inputName, isValid, value)`: function allowing you to update the isValid status when necessary (input value changed and validity changed).
 - `onInputTouched(event)`: function to provide to the `onInput` functions of standard `HTMLInputElement`s to asses validity of the input
@@ -133,20 +145,23 @@ const fixturesBeforeValidation = (input: Record<string, unknown>) => {
 > [!IMPORTANT]  
 > As per business requirements `canClose` cannot set the default value if the input is invalid. A 0.1 precision number form should show invalidity if you entered 0.05 inside. (And prevent you from closing the editor.)
 
-**Conversions**
+#### Conversions
+
 - Type number / `data-input-type="number"` inputs get their non-empty values converted through the `Number` constructor.
 - Type checkbox inputs gets their values converted to boolean (checked).
 - Empty values gets converted to:
-   - `null` for `data-input-empty-type="null"` inputs.
-   - `data-input-empty-default-value` value for inputs having `data-input-empty-default-value` (always string)
+  - `null` for `data-input-empty-type="null"` inputs.
+  - `data-input-empty-default-value` value for inputs having `data-input-empty-default-value` (always string)
 
 ### `useInputAttrsWithLabel`
 
-**Inputs**:
+#### Inputs
+
 - `schema`: `z.ZodObject` object describing exactly which part of the entity schema you're editing in the current form. It's being used to extract input attributes (such as pattern for .regexp, min, max, minLength, maxLength etc...)
 - `defaults`: defaults returned by `useZodForm` so input can show with those values on open.
 
-**Outputs**:
+#### Outputs
+
 - `<Input name, schemaKey, label, labelLeft, ...props />`: Regular input with label (props specify the `HTMLInputElement` props)
 - `<EmbeddedUnitInput name, schemaKey, label, labelLeft, ...props />`: EmbeddedUnitInput with label (props specify the `EmbeddedUnitInput` props).
 - `<Select name, schemaKey, label, labelLeft, ...props />`: `@ds/Select` element with label (props specify the `<Select />` props).
