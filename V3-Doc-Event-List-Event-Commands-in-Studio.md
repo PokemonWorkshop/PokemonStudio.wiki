@@ -45,7 +45,7 @@ Commands are organized into logical categories, making it easier for users to fi
 ### Messages
 
 1. Show a message – Displays text in a configurable message box
-2. Narrator settings – Sets the narrator when displaying a message
+2. Narrator settings ⏩ – Sets the narrator when displaying a message
 3. Additional options – Additional display options for messages
 4. Show a message with choice – Displays text in a message box with a dropdown list of choices for the player
 5. Ask the player for a number – Prompts the player to enter a number
