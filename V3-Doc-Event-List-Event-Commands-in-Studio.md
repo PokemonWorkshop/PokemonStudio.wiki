@@ -37,7 +37,7 @@ Commands are organized into logical categories, making it easier for users to fi
 ## List of Commands by Category
 
 > [!NOTE]  
-> 🚧 Work In Progress. This list will be updated and prioritized in . In case of doubt on what will be implemented or not, please make sure to check the [Product Backlog](https://github.com/orgs/PokemonWorkshop/projects/1).
+> 🚧 Work In Progress. This list will be updated and prioritized in the [issue #531](https://github.com/PokemonWorkshop/PokemonStudio/issues/531). In case of doubt on what will be implemented or not, please make sure to check the [Product Backlog](https://github.com/orgs/PokemonWorkshop/projects/1).
 
 ⏩ = arriving with PSDK, likely postponed to post Version 3.0
 ❓ = question or doubt to address
