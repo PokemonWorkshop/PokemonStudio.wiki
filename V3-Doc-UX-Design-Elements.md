@@ -20,7 +20,7 @@
 
 ## Event Pages
 
-* We’re keeping the concept of event pages as they’re essential for performance reasons. However, we’re dropping the strict code logic, as it’s too limiting. The main goal is to avoid having too many nodes on a single screen and to encourage users to stay organized.
+* We’re keeping the concept of event pages as they’re essential for performance and organization reasons. However, we’re dropping the strict code logic, as it’s too limiting. The main goal is to avoid having too many nodes on a single screen and to encourage users to stay organized.
 * ⚠️ Need to address how page prioritization works, especially if multiple triggers can happen at once. Which one should execute first?
 
 ## Event Control Flow
