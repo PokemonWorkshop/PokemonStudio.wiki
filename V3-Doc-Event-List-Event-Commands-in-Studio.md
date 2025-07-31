@@ -23,16 +23,20 @@ The MVP is to integrate existing RPG Maker XP commands to ensure project compati
 
 Commands are organized into logical categories, making it easier for users to find what they need in the list.
 
-1. Messages – Commands related to displaying text, choices, and player interactions
-2. Control Flow – Commands controlling event logic flow, including conditions, loops, and script execution
-3. Event Parameters – Commands that modify event properties, including appearance, movement, and behavior
-4. Game Flow – Commands controlling game progression, like player teleportation, Game Over, or title screen
-5. Battle – Commands related to initiating and managing battles
-6. Database – Commands that manipulate game database entities such as items, money, and creatures
-7. Audio Environment – Commands related to music, sound effects, and audio management
-8. Visual Environment – Commands that change visual elements like screen effects, weather, or images
-9. Interfaces – Commands for opening and controlling game menus and interfaces
-10. Quests ⏩ – Commands for managing quests using the PSDK system
+1. Messages – Commands related to displaying text and choices
+2. Interactions - Commands related to player interactions
+3. Control Flow – Commands controlling event logic flow, including conditions, loops, and script execution
+4. Event Parameters – Commands that modify event properties, including appearance, movement, and behavior
+5. Game Flow – Commands controlling game progression, like player teleportation, Game Over, or title screen
+6. Battle – Commands related to initiating and managing battles
+7. Database – Commands that manipulate game database entities such as items, money, and creatures
+8. Audio Environment – Commands related to music, sound effects, and audio management
+9. Visual Environment – Commands that change visual elements like screen effects, weather, or images
+10. Interfaces – Commands for opening and controlling game menus and interfaces
+11. Inventory - Commands for managing player inventory (items and money)
+12. Saves - Commands for managing player saves
+13. Quests ⏩ – Commands for managing quests using the PSDK system
+14. Development - Commands for scripting
 
 ## List of Commands by Category
 
@@ -47,41 +51,45 @@ Commands are organized into logical categories, making it easier for users to fi
 1. Show a message – Displays text in a configurable message box
 2. Narrator settings ⏩ – Sets the narrator when displaying a message
 3. Additional options – Additional display options for messages
-4. Show a message with choice – Displays text in a message box with a dropdown list of choices for the player
+4. Show a choice – Displays a dropdown list of choices for the player with an optional message if needed for context
 5. Ask the player for a number – Prompts the player to enter a number
+
+### Interactions
+
+1. Wait for key press – Waits for the player to press a specific key
+2. Record key press – Records the key pressed by the player
+3. Change a creature’s name ⏩ – Prompts the player to name a specified creature
+4. Change a character’s name – Prompts the player to name a specified character (including the player)
 
 ### Control Flow
 
 1. Create a loop – Creates sections that allow replaying part of an event
 2. Exit a loop – Exits a loop
 3. Manage conditions – Creates conditional branches that execute based on fulfilled conditions
-4. Insert a script ❓ – Inserts custom Ruby script (to validate for categorization)
-5. Go to – Moves to another point in this event
-6. Call an event – Calls another event
+4. Go to – Moves to another point in this event
+5. Wait for a set time – Pauses event execution for a certain time (in seconds)
+6. Stop event execution – Stops an event’s execution and prevents it from finishing
+7. Call an event – Calls another event
 
 ### Event Parameters
 
 1. Change event opacity – Changes an event’s transparency
 2. Change event parameters ⏩ – ADD ALL PARAMETERS listed on the Event Parameters page (currently managed in PSDK code)
 3. Move an event – Controls event movement
-4. Wait for movements to finish – Pauses event execution until other movements are complete
+4. Wait for move completion – Pauses event execution until other movements are complete
 5. Erase event – Manages an event’s reappearance after execution
-6. Wait for key press – Waits for the player to press a specific key
-7. Record key press – Records the key pressed by the player
 
 ### Game Flow
 
 1. Manage variables – Configures available variables (booleans, numbers, text, etc.)
 2. Manage local variables – Configures available local variables (booleans, numbers, text, etc.)
 3. Teleport event or player – Moves the player or an event to another location
-4. Wait for a set time – Pauses event execution for a certain time (in seconds)
-5. Stop event execution – Stops an event’s execution and prevents it from finishing
-6. Trigger Game Over – Starts the Game Over scene, returning the player to the title screen
-7. Return to title screen – Returns the player to the title screen
-8. Manage the timer – Manages the game’s timer
-9. Manage the Pokédex ⏩ – Enables or disables the Pokédex
-10. Set active Pokédex ⏩ – Allows selection of Pokédex mode
-11. Give badge ⏩ – Gives one or more badges to the player
+4. Trigger Game Over – Starts the Game Over scene, returning the player to the title screen
+5. Return to title screen – Returns the player to the title screen
+6. Manage the timer – Manages the game’s timer
+7. Manage the Pokédex ⏩ – Enables or disables the Pokédex
+8. Set active Pokédex ⏩ – Allows selection of Pokédex mode
+9. Give badge ⏩ – Gives one or more badges to the player
 
 ### Battle
 
@@ -89,15 +97,7 @@ Commands are organized into logical categories, making it easier for users to fi
 2. Start a wild encounter ⏩ – Starts a battle against a specified wild creature, with various parameters (from a group, random or not, or generated)
 3. Start a scripted battle ⏩ – Starts a battle where certain events are scripted
 4. Manage random encounters – Enables or disables wild encounters on the map
-5. Change battle background ❓ – Changes the battle background (originally in visual environment, should this be moved?)
-
-### Database
-
-1. Manage items – Modifies the player’s inventory by adding or removing items (classic + add/give/pick_item)
-2. Manage money – Modifies the player’s money by adding or removing currency
-3. Open the shop ❓ – Opens the shop interface to buy or sell items (should this remain here or be moved to "Interfaces"?)
-4. Change a creature’s name ⏩ – Prompts the player to name a specified creature
-5. Change a character’s name – Prompts the player to name a specified character (including the player)
+5. Change battle background – Changes the battle background
 
 ### Audio Environment
 
@@ -123,7 +123,7 @@ Commands are organized into logical categories, making it easier for users to fi
 4. Change weather – Starts or changes the current weather effect
 5. Manage map fog – Changes the fog displayed on the map
 6. Manage map panorama – Changes the panorama displayed behind the map
-7. Move camera ❓ – Scrolls the camera to another point on the map (see if the description is misleading, as specifying coordinates for scrolling isn't available yet)
+7. Move camera – Scrolls the camera to another point on the map
 8. Display an animation – Plays an animation on the map or a specific event
 9. Display an emotion ⏩ – Shows an emotion on the player or a specified event
 10. Display an image – Shows an image on the screen
@@ -133,10 +133,19 @@ Commands are organized into logical categories, making it easier for users to fi
 ### Interfaces
 
 1. Open a scene – Launches a specific scene or menu in the game
-2. Open a custom scene ⏩ – Launches a scene not native to PSDK
-3. Manage access to the main menu – Controls whether the player can access the main menu
-4. Manage access to the save menu – Controls whether the player can access the save menu
-5. Enable autosave ⏩ – Manages autosave activation
+2. Open the shop – Opens the shop interface to buy or sell items
+3. Open a custom scene ⏩ – Launches a scene not native to PSDK
+4. Manage access to the main menu – Controls whether the player can access the main menu
+
+### Inventory
+
+1. Manage items – Modifies the player’s inventory by adding or removing items (classic + add/give/pick_item)
+2. Manage money – Modifies the player’s money by adding or removing currency
+
+### Save
+
+1. Manage access to the save menu – Controls whether the player can access the save menu
+2. Enable autosave ⏩ – Manages autosave activation
 
 ### Quests
 
@@ -145,3 +154,7 @@ Commands are organized into logical categories, making it easier for users to fi
 3. Validate quest objectives ⏩ – Validates one or more objectives of a quest
 4. Check quest completion ⏩ – Checks and validates quest completion
 5. Distribute quest rewards (validate completion + announce completion) ⏩ – Validates quest completion, distributes rewards, and announces quest end
+
+### Scripting
+
+1. Insert a script – Inserts custom Ruby script
