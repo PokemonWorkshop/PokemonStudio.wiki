@@ -61,7 +61,7 @@ Commands are organized into logical categories, making it easier for users to fi
 3. Change a creature’s name ⏩ – Prompts the player to name a specified creature
 4. Change a character’s name – Prompts the player to name a specified character (including the player)
 
-### Control Flow
+### Flow Control Commands
 
 1. Create a loop – Creates sections that allow replaying part of an event
 2. Exit a loop – Exits a loop
@@ -71,25 +71,23 @@ Commands are organized into logical categories, making it easier for users to fi
 6. Stop event execution – Stops an event’s execution and prevents it from finishing
 7. Call an event – Calls another event
 
-### Event Parameters
+### Movement Commands
 
 1. Change event opacity – Changes an event’s transparency
 2. Change event parameters ⏩ – ADD ALL PARAMETERS listed on the Event Parameters page (currently managed in PSDK code)
 3. Move an event – Controls event movement
-4. Wait for move completion – Pauses event execution until other movements are complete
-5. Erase event – Manages an event’s reappearance after execution
+4. Teleport event or player – Moves the player or an event to another location
+5. Wait for move completion – Pauses event execution until other movements are complete
+6. Erase event – Manages an event’s reappearance after execution
 
-### Game Flow
+### Game Data
 
 1. Manage variables – Configures available variables (booleans, numbers, text, etc.)
 2. Manage local variables – Configures available local variables (booleans, numbers, text, etc.)
-3. Teleport event or player – Moves the player or an event to another location
-4. Trigger Game Over – Starts the Game Over scene, returning the player to the title screen
-5. Return to title screen – Returns the player to the title screen
-6. Manage the timer – Manages the game’s timer
-7. Manage the Pokédex ⏩ – Enables or disables the Pokédex
-8. Set active Pokédex ⏩ – Allows selection of Pokédex mode
-9. Give badge ⏩ – Gives one or more badges to the player
+3. Manage the timer – Manages the game’s timer
+4. Manage the Pokédex ⏩ – Enables or disables the Pokédex
+5. Set active Pokédex ⏩ – Allows selection of Pokédex mode
+6. Give badge ⏩ – Gives one or more badges to the player
 
 ### Battle
 
@@ -136,6 +134,8 @@ Commands are organized into logical categories, making it easier for users to fi
 2. Open the shop – Opens the shop interface to buy or sell items
 3. Open a custom scene ⏩ – Launches a scene not native to PSDK
 4. Manage access to the main menu – Controls whether the player can access the main menu
+5. Trigger Game Over – Starts the Game Over scene, returning the player to the title screen
+6. Return to title screen – Returns the player to the title screen
 
 ### Inventory
 
