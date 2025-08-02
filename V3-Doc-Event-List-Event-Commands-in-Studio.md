@@ -146,6 +146,7 @@ Commands are organized into logical categories, making it easier for users to fi
 
 1. Manage access to the save menu – Controls whether the player can access the save menu
 2. Enable autosave ⏩ – Manages autosave activation
+3. Force autosave ⏩ - Force autosave if the autosave option is enabled (or not if the maker want to force it)
 
 ### Quests
 
