@@ -52,7 +52,6 @@ Commands are organized into logical categories, making it easier for users to fi
 2. Narrator settings ⏩ – Sets the narrator when displaying a message
 3. Additional options – Additional display options for messages
 4. Show a choice – Displays a dropdown list of choices for the player with an optional message if needed for context
-5. Ask the player for a number – Prompts the player to enter a number
 
 ### Player Interactions
 
@@ -60,6 +59,7 @@ Commands are organized into logical categories, making it easier for users to fi
 2. Record key press – Records the key pressed by the player
 3. Change a creature’s name ⏩ – Prompts the player to name a specified creature
 4. Change a character’s name – Prompts the player to name a specified character (including the player)
+5. Ask the player for a number – Prompts the player to enter a number
 
 ### Flow Control Commands
 
