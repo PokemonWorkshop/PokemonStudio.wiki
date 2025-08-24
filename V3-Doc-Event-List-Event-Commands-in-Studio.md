@@ -24,19 +24,19 @@ The MVP is to integrate existing RPG Maker XP commands to ensure project compati
 Commands are organized into logical categories, making it easier for users to find what they need in the list.
 
 1. Messages – Commands related to displaying text and choices
-2. Interactions - Commands related to player interactions
-3. Control Flow – Commands controlling event logic flow, including conditions, loops, and script execution
-4. Event Parameters – Commands that modify event properties, including appearance, movement, and behavior
-5. Game Flow – Commands controlling game progression, like player teleportation, Game Over, or title screen
+2. Player Interactions - Commands related to player interactions
+3. Flow Control – Commands controlling event logic flow, including conditions, loops and call event
+4. Movement – All movement related commands for events and player
+5. Game Data – Commands for manipulating game data (variables, etc.)
 6. Battle – Commands related to initiating and managing battles
-7. Database – Commands that manipulate game database entities such as items, money, and creatures
-8. Audio Environment – Commands related to music, sound effects, and audio management
-9. Visual Environment – Commands that change visual elements like screen effects, weather, or images
-10. Interfaces – Commands for opening and controlling game menus and interfaces
-11. Inventory - Commands for managing player inventory (items and money)
-12. Saves - Commands for managing player saves
-13. Quests ⏩ – Commands for managing quests using the PSDK system
-14. Development - Commands for scripting
+7. Inventory - Commands for managing player's inventory (items and money)
+8. Game Save - Commands for managing player saves
+9. Game Interfaces – Commands for opening and controlling game menus and interfaces
+10. Quests ⏩ – Commands for managing quests using the PSDK system
+11. Audio – Commands related to music, sound effects, and audio management
+12. Visual Effect – Commands that change visual elements like screen effects, weather, or images
+13. Visual Environment - Commands for managing visual environment
+14. Script - Commands for scripting
 
 ## List of Commands by Category
 
