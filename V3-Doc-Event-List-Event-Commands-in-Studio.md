@@ -54,7 +54,7 @@ Commands are organized into logical categories, making it easier for users to fi
 4. Show a choice – Displays a dropdown list of choices for the player with an optional message if needed for context
 5. Ask the player for a number – Prompts the player to enter a number
 
-### Interactions
+### Player Interactions
 
 1. Wait for key press – Waits for the player to press a specific key
 2. Record key press – Records the key pressed by the player
@@ -89,15 +89,42 @@ Commands are organized into logical categories, making it easier for users to fi
 5. Set active Pokédex ⏩ – Allows selection of Pokédex mode
 6. Give badge ⏩ – Gives one or more badges to the player
 
-### Battle
+### Battles
 
 1. Start a trainer battle ⏩ – Starts a battle against a specified trainer, with various parameters
 2. Start a wild encounter ⏩ – Starts a battle against a specified wild creature, with various parameters (from a group, random or not, or generated)
 3. Start a scripted battle ⏩ – Starts a battle where certain events are scripted
 4. Manage random encounters – Enables or disables wild encounters on the map
-5. Change battle background – Changes the battle background
 
-### Audio Environment
+### Inventory
+
+1. Manage items – Modifies the player’s inventory by adding or removing items (classic + add/give/pick_item)
+2. Manage money – Modifies the player’s money by adding or removing currency
+
+### Save
+
+1. Manage access to the save menu – Controls whether the player can access the save menu
+2. Enable autosave ⏩ – Manages autosave activation
+3. Force autosave ⏩ - Force autosave if the autosave option is enabled (or not if the maker want to force it)
+
+### Game Interfaces
+
+1. Open a scene – Launches a specific scene or menu in the game
+2. Open the shop – Opens the shop interface to buy or sell items
+3. Open a custom scene ⏩ – Launches a scene not native to PSDK
+4. Manage access to the main menu – Controls whether the player can access the main menu
+5. Trigger Game Over – Starts the Game Over scene, returning the player to the title screen
+6. Return to title screen – Returns the player to the title screen
+
+### Quests
+
+1. Start a quest ⏩ – Starts a quest (integrates check_up_signal command at exit)
+2. Display a hidden objective ⏩ – Shows a hidden objective for a specific quest to the player
+3. Validate quest objectives ⏩ – Validates one or more objectives of a quest
+4. Check quest completion ⏩ – Checks and validates quest completion
+5. Distribute quest rewards (validate completion + announce completion) ⏩ – Validates quest completion, distributes rewards, and announces quest end
+
+### Audio
 
 1. Change battle music – Changes the music played during battles
 2. Change victory music – Changes the music played when the player wins a battle
@@ -113,48 +140,21 @@ Commands are organized into logical categories, making it easier for users to fi
 12. Restore background sounds – Restores previously memorized sounds
 13. Play a creature’s cry ⏩ – Plays a specified creature’s cry
 
-### Visual Environment
+### Visual Effects
 
 1. Change screen tone – Adjusts the screen tone with multiple parameters
-2. Flash screen – Displays a light flash on the screen with various parameters
-3. Shake screen – Shakes the screen with various parameters
-4. Change weather – Starts or changes the current weather effect
-5. Manage map fog – Changes the fog displayed on the map
-6. Manage map panorama – Changes the panorama displayed behind the map
-7. Move camera – Scrolls the camera to another point on the map
-8. Display an animation – Plays an animation on the map or a specific event
-9. Display an emotion ⏩ – Shows an emotion on the player or a specified event
-10. Display an image – Shows an image on the screen
-11. Animate an image – Animates an existing image
-12. Erase an image – Erases an existing image from the screen
+2. Display an animation – Plays an animation on the map or a specific event
+3. Display a screen animation (Flash, Shake, etc.)
+4. Display an emotion ⏩ – Shows an emotion on the player or a specified event
+5. Display / Erase an image – Shows or Erase an image on the screen
+6. Move camera – Scrolls the camera to another point on the map
 
-### Interfaces
+### Visual Environment
 
-1. Open a scene – Launches a specific scene or menu in the game
-2. Open the shop – Opens the shop interface to buy or sell items
-3. Open a custom scene ⏩ – Launches a scene not native to PSDK
-4. Manage access to the main menu – Controls whether the player can access the main menu
-5. Trigger Game Over – Starts the Game Over scene, returning the player to the title screen
-6. Return to title screen – Returns the player to the title screen
-
-### Inventory
-
-1. Manage items – Modifies the player’s inventory by adding or removing items (classic + add/give/pick_item)
-2. Manage money – Modifies the player’s money by adding or removing currency
-
-### Save
-
-1. Manage access to the save menu – Controls whether the player can access the save menu
-2. Enable autosave ⏩ – Manages autosave activation
-3. Force autosave ⏩ - Force autosave if the autosave option is enabled (or not if the maker want to force it)
-
-### Quests
-
-1. Start a quest ⏩ – Starts a quest (integrates check_up_signal command at exit)
-2. Display a hidden objective ⏩ – Shows a hidden objective for a specific quest to the player
-3. Validate quest objectives ⏩ – Validates one or more objectives of a quest
-4. Check quest completion ⏩ – Checks and validates quest completion
-5. Distribute quest rewards (validate completion + announce completion) ⏩ – Validates quest completion, distributes rewards, and announces quest end
+1. Change weather – Starts or changes the current weather effect
+2. Manage map fog – Changes the fog displayed on the map
+3. Manage map panorama – Changes the panorama displayed behind the map
+4. Change battle background – Changes the battle background
 
 ### Scripting
 
