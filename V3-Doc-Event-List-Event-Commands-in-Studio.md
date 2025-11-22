@@ -41,10 +41,9 @@ Commands are organized into logical categories, making it easier for users to fi
 ## List of Commands by Category
 
 > [!NOTE]  
-> This list will has been updated and prioritized in the [issue #531](https://github.com/PokemonWorkshop/PokemonStudio/issues/531). In case of doubt on what will be implemented or not, please make sure to check the [Product Backlog](https://github.com/orgs/PokemonWorkshop/projects/1).
+> In case of doubt on what will be implemented or not, please make sure to check the [Product Backlog](https://github.com/orgs/PokemonWorkshop/projects/1).
 
 ⏩ = arriving with PSDK, likely postponed to post Version 3.0
-❓ = question or doubt to address
 
 ### Messages
 
@@ -70,24 +69,25 @@ Commands are organized into logical categories, making it easier for users to fi
 5. Wait for a set time – Pauses event execution for a certain time (in seconds)
 6. Stop event execution – Stops an event’s execution and prevents it from finishing
 7. Call an event – Calls another event
+8. Trigger an event - Start command to initiate an event
 
 ### Movement Commands
 
-1. Change event opacity – Changes an event’s transparency
-2. Change event parameters ⏩ – ADD ALL PARAMETERS listed on the Event Parameters page (currently managed in PSDK code)
-3. Move an event – Controls event movement
-4. Teleport event or player – Moves the player or an event to another location
+1. Change event parameters ⏩ – ADD ALL PARAMETERS listed on the Event Parameters page (currently managed in PSDK code, first MVP parameters then PSDK ones to handle all of them)
+2. Move an event – Controls event movement
+3. Teleport event – Moves an event to another location
+4. Teleport player – Moves the player to another location
 5. Wait for move completion – Pauses event execution until other movements are complete
-6. Erase event – Manages an event’s reappearance after execution
+6. Manage event reappearance – Manages an event’s reappearance after execution (formerly Erase event)
+7. Manage path finding
+8. Manage follow me
 
 ### Game Data
 
 1. Manage variables – Configures available variables (booleans, numbers, text, etc.)
-2. Manage local variables – Configures available local variables (booleans, numbers, text, etc.)
+2. Manage event variables – Configures available event variables (booleans, numbers, text, etc., formerly "local" variables)
 3. Manage the timer – Manages the game’s timer
-4. Manage the Pokédex ⏩ – Enables or disables the Pokédex
-5. Set active Pokédex ⏩ – Allows selection of Pokédex mode
-6. Give badge ⏩ – Gives one or more badges to the player
+4. Change a character's name
 
 ### Battles
 
@@ -99,13 +99,18 @@ Commands are organized into logical categories, making it easier for users to fi
 ### Inventory
 
 1. Manage items – Modifies the player’s inventory by adding or removing items (classic + add/give/pick_item)
-2. Manage money – Modifies the player’s money by adding or removing currency
+2. Manage money – Modifies the player’s money by adding or removing currency (and manage custom money)
+3. Manage the Pokédex ⏩ – Enables or disables the Pokédex
+4. Set active Pokédex ⏩ – Allows selection of Pokédex mode
+5. Give badges ⏩ – Gives one or more badges to the player
 
 ### Save
 
 1. Manage access to the save menu – Controls whether the player can access the save menu
-2. Enable autosave ⏩ – Manages autosave activation
-3. Force autosave ⏩ - Force autosave if the autosave option is enabled (or not if the maker want to force it)
+2. Open save menu
+3. Enable autosave ⏩ – Manages autosave activation
+4. Force autosave ⏩ - Force autosave if the autosave option is enabled (or not if the maker want to force it)
+5. Force save
 
 ### Game Interfaces
 
@@ -115,6 +120,7 @@ Commands are organized into logical categories, making it easier for users to fi
 4. Manage access to the main menu – Controls whether the player can access the main menu
 5. Trigger Game Over – Starts the Game Over scene, returning the player to the title screen
 6. Return to title screen – Returns the player to the title screen
+7. Open a creature shop – Opens the shop interface to buy or sell creatures
 
 ### Quests
 
@@ -126,19 +132,12 @@ Commands are organized into logical categories, making it easier for users to fi
 
 ### Audio
 
-1. Change battle music – Changes the music played during battles
-2. Change victory music – Changes the music played when the player wins a battle
-3. Change background music – Changes the background music when the player moves around the map
-4. Change background sound – Changes the background sound played continuously on the map
-5. Play a musical effect – Plays a musical effect (ME), like a jingle
-6. Play a sound effect – Plays a sound effect (SE)
-7. Stop background music – Stops the background music, with possible fade out
-8. Stop background sound – Stops the background sound
-9. Stop musical effects – Stops all playing musical effects
-10. Stop sound effects – Stops all sound effects, including creature cries
-11. Memorize background sounds – Saves sounds currently playing for later restoration
-12. Restore background sounds – Restores previously memorized sounds
-13. Play a creature’s cry ⏩ – Plays a specified creature’s cry
+1. Play a sound - Plays a musical effect (ME), like a jingle, A sound effect (SE), a background sound or a background music
+2. Stop current sound – Stops the sound playing, with possible fade out
+3. Change a default sound
+4. Memorize background sounds – Saves sounds currently playing for later restoration
+5. Restore background sounds – Restores previously memorized sounds
+6. Play a creature’s cry ⏩ – Plays a specified creature’s cry
 
 ### Visual Effects
 
@@ -148,6 +147,7 @@ Commands are organized into logical categories, making it easier for users to fi
 4. Display an emotion ⏩ – Shows an emotion on the player or a specified event
 5. Display / Erase an image – Shows or Erase an image on the screen
 6. Move camera – Scrolls the camera to another point on the map
+7. Manage Dynamic Light
 
 ### Visual Environment
 
@@ -158,4 +158,4 @@ Commands are organized into logical categories, making it easier for users to fi
 
 ### Scripting
 
-1. Insert a script – Inserts custom Ruby script
+1. Insert a script – Inserts custom Ruby script, manage autocompletion, syntaxic coloration, quick copy/paste
