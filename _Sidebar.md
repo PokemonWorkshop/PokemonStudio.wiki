@@ -31,7 +31,7 @@
     * MVP and Commands that need to be developed (coming soon)
     * [Upcoming Improvements][upcomingimprovements]
   * Event commands
-    * Event Command Library (coming soon)
+    * [Event Commands Library][eventcommandslibrary]
     * [List of Event Commands in Studio][listeventcommandsinstudio]
     * [Event Parameters][eventparameters]
 
@@ -57,5 +57,6 @@
 [eventtypes]: https://github.com/PokemonWorkshop/PokemonStudio/wiki/V3-Doc-Event-Types
 
 [upcomingimprovements]: https://github.com/PokemonWorkshop/PokemonStudio/wiki/V3-Doc-Upcoming-Improvements
+[eventcommandslibrary]: https://github.com/PokemonWorkshop/PokemonStudio/wiki/V3-Doc-Event-Commands-Library
 [listeventcommandsinstudio]: https://github.com/PokemonWorkshop/PokemonStudio/wiki/V3-Doc-Event-List-Event-Commands-in-Studio
 [eventparameters]: https://github.com/PokemonWorkshop/PokemonStudio/wiki/V3-Doc-Event-Parameters
