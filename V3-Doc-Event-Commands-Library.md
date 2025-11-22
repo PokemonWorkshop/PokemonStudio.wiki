@@ -96,5 +96,5 @@ To clarify what exists today and what will come next:
 ## 5. Resources
 
 * [Figma mockups](https://www.figma.com/design/xglOHHLb96zfPMTXd3v8i9/Pok%C3%A9mon-Studio?node-id=14831-6739&t=YoLhKsZZBdbd8q3I-4)
-* Issue #428
-* Integration Pull Request #677
+* Issue [#428](https://github.com/PokemonWorkshop/PokemonStudio/issues/428)
+* Integration Pull Request [#677](https://github.com/PokemonWorkshop/PokemonStudio/pull/677)
