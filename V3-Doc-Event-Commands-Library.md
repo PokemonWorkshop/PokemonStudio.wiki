@@ -46,6 +46,10 @@ File: `src/models/entities/event/command.ts`
 * Declare the command: identifier, internal name, optional metadata.
 * Add it to the desired category (in `category.ts`).
 
+File: `src/views/components/event/EventCommandIcon.tsx`
+
+* Assign an **icon** via `IconsFromCommand`.
+
 ### Adding **translations**
 
 In the i18n files:
