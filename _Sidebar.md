@@ -34,6 +34,7 @@
     * [Event Commands Library][eventcommandslibrary]
     * [List of Event Commands in Studio][listeventcommandsinstudio]
     * [Event Parameters][eventparameters]
+  * Event editor
 
 [home]: https://github.com/PokemonWorkshop/PokemonStudio/wiki
 [buildingmacos]: https://github.com/PokemonWorkshop/PokemonStudio/wiki/Building-PSDK-(on-MacOS)
