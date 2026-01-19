@@ -36,7 +36,7 @@
     * [Event Parameters][eventparameters]
     * [Insert Script Command][insertscriptcommand]
   * Event editor
-    * [Event Editor Library][eventeditorlibrary]
+    * [Event Editor][eventeditor]
 
 [home]: https://github.com/PokemonWorkshop/PokemonStudio/wiki
 [buildingmacos]: https://github.com/PokemonWorkshop/PokemonStudio/wiki/Building-PSDK-(on-MacOS)
@@ -64,4 +64,4 @@
 [listeventcommandsinstudio]: https://github.com/PokemonWorkshop/PokemonStudio/wiki/V3-Doc-Event-List-Event-Commands-in-Studio
 [eventparameters]: https://github.com/PokemonWorkshop/PokemonStudio/wiki/V3-Doc-Event-Parameters
 [insertscriptcommand]:  https://github.com/PokemonWorkshop/PokemonStudio/wiki/V3-Doc-Insert-script-command
-[eventeditorlibrary]: https://github.com/PokemonWorkshop/PokemonStudio/wiki/V3-Doc-Event-Editor-Library
+[eventeditor]: https://github.com/PokemonWorkshop/PokemonStudio/wiki/V3-Doc-Event-Editor-Library
