@@ -5,16 +5,16 @@ It allows game creators to manage the event commands.
 
 ## 1. Overview & behavior
 
-The Event Editor use the library [xyflow](https://xyflow.com) (= reactflow).
-This allows commands to be presented in graph form. There are three fundamental entities:
+The Event Editor uses the library [xyflow](https://xyflow.com) (= reactflow).
+This allows commands to be presented in a graph form. There are three fundamental entities:
 * Command: it's a node
-* Link between commands: in xyflow is named **edge**
-* Handle: it is the anchor point that can be placed on a node
+* Link between commands: in xyflow, they are named **edges**
+* Handle: the anchor points that can be placed on a node and used to link them
 
 File: `src\poc\eventEditor\EventEditor.tsx`
 
 Users can:
-* **Drag & drop a command** from the **Command Library** to add a command in the event
+* **Drag & Drop a command** from the **Command Library** to add a command in the event
 * **Delete a command** using DEL key
 * **Move a command**
 * **Edit a command**
@@ -35,14 +35,6 @@ Folder: `src\poc\nodeEditor`
 * Follow this template for the implementation:
 
 ```typescript
-import { useTranslation } from 'react-i18next';
-import { CONTROL, useKeyPress } from '@hooks/useKeyPress';
-import { useEventContext } from '@components/event/EventContext';
-import { Handle, Position } from '@xyflow/react';
-import { EventNodeProps } from './EventNodeProps';
-import styled from 'styled-components';
-import React, { useMemo } from 'react';
-
 const NewCommandContainer = styled.div``
 
 export const NewCommandNode = ({ id, data: { dialogsRef, command }, selected }: EventNodeProps) => {
@@ -53,7 +45,7 @@ export const NewCommandNode = ({ id, data: { dialogsRef, command }, selected }: 
 
   return (
     <>
-      {/*Here you can define the handle*/}
+      {/*Here you can define the handles*/}
       <Handle type="target" position={Position.Left} id="Tleft" />
       <Handle type="source" position={Position.Right} id="Sright" />
       <NewCommandContainer
@@ -86,7 +78,7 @@ const insertScriptCommand = { comment: '', script: '' };
 export const EventCommandCreation: Record<StudioEventCommandType, Omit<StudioEventCommand, 'type' | 'connections' | 'studioData'>> = {
   show_message: {},
   ...,
-  insert_script: insertScriptCommand, /*Command add here*/
+  insert_script: insertScriptCommand, /*Add Command here*/
 };
 ```
 
@@ -145,7 +137,7 @@ export const EventEditorOverlay = defineEditorOverlay<EventEditorAndDeletionKeys
       case 'show_message':
         ...
       case 'insert_script':
-        /* Editor add here */
+        /* Add Editor here */
         return <InsertScriptEditor commandId={commandId} event={event} ref={handleCloseRef} />; 
       ...
     }
