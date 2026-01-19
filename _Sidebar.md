@@ -64,4 +64,4 @@
 [listeventcommandsinstudio]: https://github.com/PokemonWorkshop/PokemonStudio/wiki/V3-Doc-Event-List-Event-Commands-in-Studio
 [eventparameters]: https://github.com/PokemonWorkshop/PokemonStudio/wiki/V3-Doc-Event-Parameters
 [insertscriptcommand]:  https://github.com/PokemonWorkshop/PokemonStudio/wiki/V3-Doc-Insert-script-command
-[eventeditor]: https://github.com/PokemonWorkshop/PokemonStudio/wiki/V3-Doc-Event-Editor-Library
+[eventeditor]: https://github.com/PokemonWorkshop/PokemonStudio/wiki/V3-Doc-Event-Editor
