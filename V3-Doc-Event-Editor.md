@@ -35,34 +35,18 @@ Folder: `src\poc\nodeEditor`
 * Follow this template for the implementation:
 
 ```typescript
-const NewCommandContainer = styled.div``
-
-export const NewCommandNode = ({ id, data: { dialogsRef, command }, selected }: EventNodeProps) => {
-  const { setCurrentEditedNode } = useEventContext();
+export const MyCommandNode = ({ id, data: { dialogsRef, command, comments }, selected }: EventNodeProps) => {
   const { t } = useTranslation();
-  const isControlPressed = useKeyPress(CONTROL);
-  const commandType = command.type;
+  const { type: commandType /*data of the commands */} = command as Exclude<StudioEventCommandMyCommand, 'connections' | 'studioData'>;
 
   return (
-    <>
-      {/*Here you can define the handles*/}
-      <Handle type="target" position={Position.Left} id="Tleft" />
-      <Handle type="source" position={Position.Right} id="Sright" />
-      <NewCommandContainer
-        onClick={() => {
-          if (isControlPressed) return;
-
-          setCurrentEditedNode(id);
-          dialogsRef?.current?.openDialog(commandType);
-        }}
-        data-selected={selected}
-      >
-        {/*Here is the content of the node*/}
-        {t(`event_command_${commandType}`)}
-      </BasicNodeContainer>
-    </>
+    <CommandNode commandType={commandType} commentCount={comments.length} dialogsRef={dialogsRef} nodeId={id} selected={selected}>
+      {/*Here you can define more handles (two handles are created by default)*/}
+      {/*Here is the content of the node*/}
+    </CommandNode>
   );
 };
+
 ```
 
 ### Adding default values for a command
