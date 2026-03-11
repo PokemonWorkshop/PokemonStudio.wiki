@@ -129,3 +129,9 @@ export const EventEditorOverlay = defineEditorOverlay<EventEditorAndDeletionKeys
 );
 ```
 
+### Add or update the color and the icon of the command
+
+File: `src\components\event\EventIcon.tsx`
+
+* Add a new color in `EventColor` (if necessary)
+* Add the icon and the color in `IconsFromCommand`
