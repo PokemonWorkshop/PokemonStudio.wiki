@@ -35,7 +35,7 @@ File: `src/models/entities/event/category.ts`
 
 * Define the new category: internal name, identifier, associated commands.
 
-File: `src/views/components/event/EventCategoryIcon.tsx`
+File: `src/views/components/world/event/common/EventIcon.tsx`
 
 * Assign an **icon** and **color** via `IconsFromCategory`.
 
@@ -46,7 +46,7 @@ File: `src/models/entities/event/command.ts`
 * Declare the command: identifier, internal name, optional metadata.
 * Add it to the desired category (in `category.ts`).
 
-File: `src/views/components/event/EventCommandIcon.tsx`
+File: `src/views/components/world/event/common/EventIcon.tsx`
 
 * Assign an **icon** via `IconsFromCommand`.
 
@@ -87,7 +87,6 @@ To clarify what exists today and what will come next:
 ### Not yet included in the current version
 
 * The final visual design has not yet been applied (temporary styling).
-* Category colors are still basic string values; stronger typing is planned.
 * No additional filters to refine searches.
 
 ### Features coming in future updates
