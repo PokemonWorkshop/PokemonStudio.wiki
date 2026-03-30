@@ -11,7 +11,7 @@ This allows commands to be presented in a graph form. There are three fundamenta
 * Link between commands: in xyflow, they are named **edges**
 * Handle: the anchor points that can be placed on a node and used to link them
 
-File: `src\poc\eventEditor\EventEditor.tsx`
+File: `src\views\components\world\event\EventEditor.tsx`
 
 Users can:
 * **Drag & Drop a command** from the **Command Library** to add a command in the event
@@ -22,27 +22,44 @@ Users can:
 
 **Multiple selection** is available for **deleting** and **moving commands**.
 
-> [!NOTE]  
-> The current visual style is temporary. It will be updated later to better match the overall Pokémon Studio design.
-
 ## 2. Code structure and organization
 
 ### Adding a **command node**
 
-Folder: `src\poc\nodeEditor`
+Folder: `src\views\components\world\event\commands`
 
-* Create a command node component (ex: InsertScriptNode)
+* Create a command node component (ex: InsertScriptCommand)
 * Follow this template for the implementation:
 
 ```typescript
-export const MyCommandNode = ({ id, data: { dialogsRef, command, comments }, selected }: EventNodeProps) => {
+
+const MY_COMMAND_EDITOR_SCHEMA = EVENT_COMMAND_MY_COMMAND_VALIDATOR.pick({ /* use the props needed */ });
+
+export const MyCommandCommand = ({ id, data: { dialogsRef, command, comments }, selected }: CommandNodeProps) => {
+  const { CommandNode, updateCommand } = useCommandNode<StudioEventCommandMyCommand>(id);
+  const { type: commandType, ...commandData } = command as StudioEventCommandData<StudioEventCommandMyCommand>;
+  const { canClose, getFormData, reload, defaults, formRef } = useZodForm(MY_COMMAND_EDITOR_SCHEMA, commandData);
+  const { /* use the components needed */ } = useNodeInputAttrsWithLabel(MY_COMMAND_EDITOR_SCHEMA, defaults);
   const { t } = useTranslation();
-  const { type: commandType /*data of the commands */} = command as Exclude<StudioEventCommandMyCommand, 'connections' | 'studioData'>;
+
+  const onBlur = () => {
+    const result = canClose() && getFormData();
+    if (!result || !result.success) return;
+
+    updateCommand(result.data);
+  };
+
+  useEffect(() => {
+    reload(commandData);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [command]);
 
   return (
     <CommandNode commandType={commandType} commentCount={comments.length} dialogsRef={dialogsRef} nodeId={id} selected={selected}>
       {/*Here you can define more handles (two handles are created by default)*/}
-      {/*Here is the content of the node*/}
+      <InputFormContainer ref={formRef} onBlur={onBlur}>        
+        {/*Here is the content of the node*/}
+      </InputFormContainer>
     </CommandNode>
   );
 };
@@ -57,9 +74,9 @@ File: `src\utils\eventCommandCreation.ts`
 
 Example for the insert script command:
 ```typescript
-const insertScriptCommand = { comment: '', script: '' };
+const insertScriptCommand = { script: '' };
 
-export const EventCommandCreation: Record<StudioEventCommandType, Omit<StudioEventCommand, 'type' | 'connections' | 'studioData'>> = {
+export const EventCommandCreation: Record<StudioEventCommandType, Omit<StudioEventCommandData<StudioEventCommand>, 'type'>> = {
   show_message: {},
   ...,
   insert_script: insertScriptCommand, /*Add Command here*/
@@ -68,7 +85,7 @@ export const EventCommandCreation: Record<StudioEventCommandType, Omit<StudioEve
 
 ### Adding a **command editor**
 
-Folder: `src\poc\nodeEditor`
+Folder: `src\views\components\world\event\commands\editors`
 
 * Create a command editor component (ex: InsertScriptEditor)
 * Follow this template for the implementation:
@@ -77,8 +94,7 @@ Folder: `src\poc\nodeEditor`
 const NEW_COMMAND_EDITOR_SCHEMA = EVENT_COMMAND_NEW_COMMAND_VALIDATOR.pick({ /*Select the useful properties*/ });
 
 export const NewCommandEditor = forwardRef<EditorHandlingClose, EventEditorProps>(({ commandId: defaultCommandId, event }, ref) => {
-  const { commandId, command } = useCommandEditor(event, defaultCommandId);
-  const updateEvent = useUpdateEvent(event);
+  const { command, updateCommand } = useCommandEditor<StudioEventCommandInsertScript>(event, defaultCommandId);
   const { canClose, getFormData, defaults, formRef } = useZodForm(NEW_COMMAND_EDITOR_SCHEMA, command);
   const { Input } = useInputAttrsWithLabel(NEW_COMMAND_EDITOR_SCHEMA, defaults);
   const { t } = useTranslation();
@@ -87,9 +103,7 @@ export const NewCommandEditor = forwardRef<EditorHandlingClose, EventEditorProps
     const result = canClose() && getFormData();
     if (!result || !result.success) return;
 
-    const commandsEdited = cloneEntity(event.commands);
-    commandsEdited[commandId] = { ...commandsEdited[commandId], ...result.data } as StudioEventNewCommandScript;
-    updateEvent({ commands: commandsEdited });
+    updateCommand(result.data);
   };
   useEditorHandlingClose(ref, onClose, canClose);
 
@@ -108,14 +122,14 @@ NewCommandEditor.displayName = 'NewCommandEditor';
 
 ### Link the command with the command editor
 
-File: `src\poc\nodeEditor\EventEditorOverlay.tsx`
+File: `src\views\components\world\event\commands\editors\CommandEditorOverlay.tsx`
 
 * Add the command editor in the switch case
 
 Example for the insert script command:
 ```typescript
-export const EventEditorOverlay = defineEditorOverlay<EventEditorAndDeletionKeys, { commandId?: CommandId; event: StudioEvent }>(
-  'eventEditorOverlay',
+export const CommandEditorOverlay = defineEditorOverlay<CommandEditorAndDeletionKeys, { commandId?: CommandId; event: StudioEvent }>(
+  'CommandEditorOverlay',
   (dialogToShow, handleCloseRef, closeDialog, { commandId, event }) => {
     switch (dialogToShow) {
       case 'show_message':
@@ -131,7 +145,7 @@ export const EventEditorOverlay = defineEditorOverlay<EventEditorAndDeletionKeys
 
 ### Add or update the color and the icon of the command
 
-File: `src\components\event\EventIcon.tsx`
+File: `src\views\components\world\event\common\EventIcon.tsx`
 
 * Add a new color in `EventColor` (if necessary)
 * Add the icon and the color in `IconsFromCommand`
