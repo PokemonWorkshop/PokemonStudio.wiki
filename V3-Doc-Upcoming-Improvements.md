@@ -15,3 +15,4 @@ These improvements are tickets, epics, or features based on ideas to enhance the
 * Add support for roaming Pokémon to the database.
 * Command for managing the Hall of Fame.
 * Add dedicated commands for managing the FollowMe system.
+* Add a way to link one or more maps directly when creating an event from the "New Event" button in the Event tab.
