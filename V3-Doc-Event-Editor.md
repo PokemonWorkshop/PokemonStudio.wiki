@@ -120,6 +120,13 @@ NewCommandEditor.displayName = 'NewCommandEditor';
 
 ```
 
+### Link the command with the node
+
+File: `src\views\components\world\event\common\CommandToNodes.ts`
+
+* Search your command and replace `DefaultCommand` by your command node component
+* If your command doesn't exist, add it
+
 ### Link the command with the command editor
 
 File: `src\views\components\world\event\commands\editors\CommandEditorOverlay.tsx`
