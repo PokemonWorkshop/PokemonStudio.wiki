@@ -17,7 +17,7 @@ So while some parts of the product still feel like a data editor today, our long
 
 Regarding engine knowledge, that's actually an interesting challenge. Today, users benefit greatly from understanding how the engine works. In the future, we'd like Pokémon Studio to progressively reduce that requirement and guide users more naturally through the creation process.
 
-As for the organization of the product itself, you're touching on an ongoing discussion. Historically, many sections were organized around engine concepts and technical systems. One of the goals of [Version 3.0](https://github.com/PokemonWorkshop/PokemonStudio/milestone/4) is to progressively move toward workflows that better match what users are actually trying to create.
+As for the organization of the product itself, historically, many sections were organized around engine concepts and technical systems. One of the goals of [Version 3.0](https://github.com/PokemonWorkshop/PokemonStudio/milestone/4) is to progressively move toward workflows that better match what users are actually trying to create.
 
 ## About our users
 
