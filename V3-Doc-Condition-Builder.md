@@ -252,7 +252,6 @@ In addition, the following Pokémon-specific conditions should be considered par
 | Pokémon in Day Care                | Should   |
 | Battle Running                     | Could    |
 | Wild Encounter Available           | Could    |
-| Encounter Type                     | Could    |
 
 ### Iteration 3 - Advanced gameplay and quality of life
 
@@ -261,11 +260,7 @@ In addition, the following Pokémon-specific conditions should be considered par
 | Player Name                | Could    |
 | Player Appearance / Gender | Could    |
 | Game Language              | Could    |
-| Difficulty                 | Could    |
 | Starter Chosen             | Could    |
-| Trainer Defeated           | Could    |
-| Rematch Available          | Could    |
-| Bag Full                   | Could    |
 | PC Full                    | Could    |
 | Party Full                 | Could    |
 | Repel Active               | Could    |
