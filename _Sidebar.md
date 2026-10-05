@@ -33,7 +33,7 @@
   * Event commands
     * [Event Commands Library][eventcommandslibrary]
     * [List of Event Commands in Studio][listeventcommandsinstudio]
-    * [Event Parameters][eventparameters]
+    * [Event Properties][eventproperties]
     * [Condition Builder][conditionbuilder]
     * [Insert Script Command][insertscriptcommand]
   * Event editor
@@ -63,7 +63,7 @@
 [upcomingimprovements]: https://github.com/PokemonWorkshop/PokemonStudio/wiki/V3-Doc-Upcoming-Improvements
 [eventcommandslibrary]: https://github.com/PokemonWorkshop/PokemonStudio/wiki/V3-Doc-Event-Commands-Library
 [listeventcommandsinstudio]: https://github.com/PokemonWorkshop/PokemonStudio/wiki/V3-Doc-Event-List-Event-Commands-in-Studio
-[eventparameters]: https://github.com/PokemonWorkshop/PokemonStudio/wiki/V3-Doc-Event-Parameters
+[eventproperties]: https://github.com/PokemonWorkshop/PokemonStudio/wiki/V3-Doc-Event-Properties
 [conditionbuilder]: https://github.com/PokemonWorkshop/PokemonStudio/wiki/V3-Doc-Condition-Builder
 [insertscriptcommand]:  https://github.com/PokemonWorkshop/PokemonStudio/wiki/V3-Doc-Insert-script-command
 [eventeditor]: https://github.com/PokemonWorkshop/PokemonStudio/wiki/V3-Doc-Event-Editor
